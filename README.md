@@ -1,6 +1,8 @@
 # Arabic / English Clothing Store — Next.js + Supabase
 
-A complete bilingual clothing store you can launch under your own brand: Arabic (RTL) and English, guest checkout, cash on delivery, Egyptian governorate and city shipping, size-based inventory, and an owner dashboard that runs the shop day to day. Built with Next.js and Supabase, written to be handed over and deployed by the buyer.
+**A complete clothing store, already built. Add your products and start selling, with cash on delivery or card.**
+
+A complete bilingual clothing store you can launch under your own brand: Arabic (RTL) and English, guest checkout, cash on delivery, optional card payments through your own Paymob account, Egyptian governorate and city shipping, size-based inventory, and an owner dashboard that runs the shop day to day. Built with Next.js and Supabase, written to be handed over and deployed by the buyer.
 
 **Live demo:** https://store-template-demo-wine.vercel.app — sample catalog, no real payments.
 
@@ -26,6 +28,7 @@ All screenshots are from the live demo, with sample products and no real payment
 
 - **Bilingual storefront.** Arabic with a full RTL layout and English, switched without leaving the page.
 - **Guest checkout.** No account needed to buy; the order is created and validated on the server.
+- **Card payments (optional).** Connect your own Paymob merchant account with a few environment variables and a checkout option appears; the buyer pays on Paymob's hosted page. An order is marked paid only after a signed webhook, and the amount is checked against the order total in the database. Leave the variables empty and the store stays cash on delivery.
 - **Cash on delivery** as the default payment path, plus an optional manual transfer: set an InstaPay handle or a Vodafone Cash number and the customer sees the number, the exact amount and a WhatsApp button for the receipt after ordering.
 - **Egyptian shipping.** Governorates, cities and areas seeded from open administrative data, with shipping fees set per zone in the dashboard.
 - **Owner dashboard.** Orders, products, categories, inventory by size, customers, analytics, shipping fees and store settings.
@@ -49,14 +52,17 @@ Checkable in the code you receive:
 Stated plainly, because a store owner should know:
 
 - The CSP allows inline scripts and styles, because Next.js needs them for its bootstrap.
-- No online card gateway is included. Cash on delivery is the default; a provider such as Paymob can be added later.
 - No discount codes.
 - Admin two-factor login and automated backups are not included — both are configured in Supabase.
 - The optional post-order manual transfer panel has not been tested end to end.
+- Card payment is optional and Paymob only. You connect your own Paymob merchant account; the template adds no payment fees of its own. A second provider (Kashier) is a documented stub.
+- The card flow has been tested with automated tests and a local build, not against a live merchant account. Run a test-mode payment before you go live.
+- A card payment does not deduct stock. Stock moves when you confirm the order in the dashboard, as for cash orders.
+- The owner dashboard does not show payment status yet. You read `payment_status` in the Supabase table.
 
 ## Requirements
 
-The buyer provides their own Supabase project, Vercel account and domain. Setup is a documented sequence: run `schema.sql`, then `geography-seed.sql`, then `setup.sql` with your user id and a fresh gateway secret, create the product-images bucket, set three environment variables, replace the brand text and images, build. Some development experience is expected.
+The buyer provides their own Supabase project, Vercel account and domain, and for card payments their own Paymob merchant account. Setup is a documented sequence: run `schema.sql`, then `geography-seed.sql`, then `setup.sql` with your user id and a fresh gateway secret, create the product-images bucket, set three environment variables, replace the brand text and images, build. Some development experience is expected.
 
 ## Guides
 
@@ -82,7 +88,7 @@ Two write-ups with more detail than a listing page:
 
 **Does it work without Supabase?** No. Postgres, Auth and Storage come from Supabase; the SQL and policies are written for it.
 
-**Can I take card payments?** Not out of the box. Cash on delivery and the optional manual transfer are included; a card gateway is a later addition.
+**Can I take card payments?** Yes, through Paymob, with your own merchant account. It is optional and off until you set the variables. Cash on delivery stays the default. See the limits above: Paymob only, not tested against a live merchant account, no stock deduction on payment, no payment status in the dashboard yet.
 
 **Is the design Arabic-first?** Both directions are first class: full RTL Arabic and LTR English, switchable on the storefront.
 
