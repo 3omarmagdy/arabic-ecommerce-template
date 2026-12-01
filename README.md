@@ -8,6 +8,20 @@ A complete bilingual clothing store you can launch under your own brand: Arabic 
 
 > This repository is documentation only. It contains no source code, no SQL and no package zip. The full source is delivered by the marketplace after purchase.
 
+## Screenshots
+
+| Storefront (English) | Collection page |
+| --- | --- |
+| ![Storefront](01-home-en.png) | ![Collection](02-collection-en.png) |
+
+| Checkout | Owner dashboard |
+| --- | --- |
+| ![Checkout](05-checkout-en.png) | ![Dashboard](07-dashboard-en.png) |
+
+![Arabic product page](06-product-ar.png)
+
+All screenshots are from the live demo, with sample products and no real payments.
+
 ## What you get
 
 - **Bilingual storefront.** Arabic with a full RTL layout and English, switched without leaving the page.
