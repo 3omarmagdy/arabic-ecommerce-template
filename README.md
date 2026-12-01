@@ -58,6 +58,13 @@ Stated plainly, because a store owner should know:
 
 The buyer provides their own Supabase project, Vercel account and domain. Setup is a documented sequence: run `schema.sql`, then `geography-seed.sql`, then `setup.sql` with your user id and a fresh gateway secret, create the product-images bucket, set three environment variables, replace the brand text and images, build. Some development experience is expected.
 
+## Guides
+
+Two write-ups with more detail than a listing page:
+
+- [متجر إلكتروني بيشتغل من الموبايل: امتى القالب الجاهز أسرع طريق؟](blog/arabic-store-owners.md) (Arabic, for store owners) - the RTL, cash-on-delivery, per-governorate shipping and WhatsApp order problems this template solves.
+- [Next.js + Supabase e-commerce template with Arabic RTL and cash on delivery](blog/english-developers.md) (English, for developers) - server-side order creation, stock locking, RLS, and the limits stated plainly.
+
 ## License and support
 
 - **Non-exclusive license:** use it for your own store(s), modify it freely, no resale or redistribution of the source code.
