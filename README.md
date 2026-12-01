@@ -12,13 +12,13 @@ A complete bilingual clothing store you can launch under your own brand: Arabic 
 
 | Storefront (English) | Collection page |
 | --- | --- |
-| ![Storefront](01-home-en.png) | ![Collection](02-collection-en.png) |
+| ![Storefront](1-01-home-en.png) | ![Collection](2-02-collection-en.png) |
 
 | Checkout | Owner dashboard |
 | --- | --- |
-| ![Checkout](05-checkout-en.png) | ![Dashboard](07-dashboard-en.png) |
+| ![Checkout](3-05-checkout-en.png) | ![Dashboard](4-07-dashboard-en.png) |
 
-![Arabic product page](06-product-ar.png)
+![Arabic product page](5-06-product-ar.png)
 
 All screenshots are from the live demo, with sample products and no real payments.
 
