@@ -62,8 +62,13 @@ The buyer provides their own Supabase project, Vercel account and domain. Setup 
 
 Two write-ups with more detail than a listing page:
 
-- **[متجر إلكتروني بيشتغل من الموبايل: امتى القالب الجاهز أسرع طريق؟](blog/arabic-store-owners.md)** (Arabic, for store owners). Covers the RTL, cash-on-delivery, per-governorate shipping and WhatsApp order problems this template solves.
-- **[Next.js + Supabase e-commerce template with Arabic RTL and cash on delivery](blog/english-developers.md)** (English, for developers). Covers server-side order creation, stock locking, RLS, and the limits stated plainly.
+- [متجر إلكتروني بيشتغل من الموبايل: امتى القالب الجاهز أسرع طريق؟](blog/arabic-store-owners.md)
+
+  Arabic guide for store owners: the RTL, cash-on-delivery, per-governorate shipping and WhatsApp order problems this template solves.
+
+- [Next.js + Supabase e-commerce template with Arabic RTL and cash on delivery](blog/english-developers.md)
+
+  English guide for developers: server-side order creation, stock locking, RLS, and the limits stated plainly.
 
 ## License and support
 
