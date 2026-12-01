@@ -1,0 +1,67 @@
+# Arabic / English Clothing Store — Next.js + Supabase
+
+A complete bilingual clothing store you can launch under your own brand: Arabic (RTL) and English, guest checkout, cash on delivery, Egyptian governorate and city shipping, size-based inventory, and an owner dashboard that runs the shop day to day. Built with Next.js and Supabase, written to be handed over and deployed by the buyer.
+
+**Live demo:** https://store-template-demo-wine.vercel.app — sample catalog, no real payments.
+
+**Source code ($89, non-exclusive):** [Gumroad](https://omarelbendary.gumroad.com/l/xjyepi) · [Polar](https://buy.polar.sh/polar_cl_H1HhiSCgULTpgfCCnPLPiXwfTKIcnnrWBLJ0O30sC6n)
+
+> This repository is documentation only. It contains no source code, no SQL and no package zip. The full source is delivered by the marketplace after purchase.
+
+## What you get
+
+- **Bilingual storefront.** Arabic with a full RTL layout and English, switched without leaving the page.
+- **Guest checkout.** No account needed to buy; the order is created and validated on the server.
+- **Cash on delivery** as the default payment path, plus an optional manual transfer: set an InstaPay handle or a Vodafone Cash number and the customer sees the number, the exact amount and a WhatsApp button for the receipt after ordering.
+- **Egyptian shipping.** Governorates, cities and areas seeded from open administrative data, with shipping fees set per zone in the dashboard.
+- **Owner dashboard.** Orders, products, categories, inventory by size, customers, analytics, shipping fees and store settings.
+- **Server-side order creation.** Prices are read from the database and stock rows are locked while an order is placed.
+- **Documented handover.** README with the exact setup order, the database schema, seeded geography, `.env.example` and a Dependabot config.
+
+## Tech stack
+
+Next.js (App Router) · Supabase (Postgres, Auth, Storage) · TypeScript · Tailwind CSS. Deploys to Vercel; any Node host works.
+
+## Security, and its limits
+
+Checkable in the code you receive:
+
+- HTTP security headers set in `next.config.ts`: Content-Security-Policy, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS, COOP.
+- Session cookies flagged `Secure` and `SameSite=Lax` in production.
+- Row-level security on every database table with least-privilege access.
+- Server-side validation on checkout and uploads; no order lookup by guessable ID.
+- `security.txt`, a README security section, and weekly Dependabot dependency updates.
+
+Stated plainly, because a store owner should know:
+
+- The CSP allows inline scripts and styles, because Next.js needs them for its bootstrap.
+- No online card gateway is included. Cash on delivery is the default; a provider such as Paymob can be added later.
+- No discount codes.
+- Admin two-factor login and automated backups are not included — both are configured in Supabase.
+- The optional post-order manual transfer panel has not been tested end to end.
+
+## Requirements
+
+The buyer provides their own Supabase project, Vercel account and domain. Setup is a documented sequence: run `schema.sql`, then `geography-seed.sql`, then `setup.sql` with your user id and a fresh gateway secret, create the product-images bucket, set three environment variables, replace the brand text and images, build. Some development experience is expected.
+
+## License and support
+
+- **Non-exclusive license:** use it for your own store(s), modify it freely, no resale or redistribution of the source code.
+- **Sold as is:** no setup service, no customisation, no promised updates.
+- **Digital product:** no refunds once downloaded, except where the platform or law requires.
+
+## FAQ
+
+**Is this a WordPress theme?** No. It is a Next.js application with a Supabase backend, delivered as source code.
+
+**Does it work without Supabase?** No. Postgres, Auth and Storage come from Supabase; the SQL and policies are written for it.
+
+**Can I take card payments?** Not out of the box. Cash on delivery and the optional manual transfer are included; a card gateway is a later addition.
+
+**Is the design Arabic-first?** Both directions are first class: full RTL Arabic and LTR English, switchable on the storefront.
+
+**Do you offer support or installation?** No. It is sold as is, with documentation.
+
+---
+
+Keywords: arabic ecommerce, nextjs supabase template, clothing store template, rtl storefront, cash on delivery, egypt shipping, nextjs admin dashboard, source code.
